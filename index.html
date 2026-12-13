@@ -5,18 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>جاري التحويل...</title>
 
-  <!-- وسوم المعاينة لـ X (Twitter Cards) -->
-  <meta name="twitter:card" content="summary_large_image" />
+  <!-- وسوم المعاينة لـ X وOpen Graph -->
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="اضغط لمشاهدة الفيديو كاملاً" />
   <meta name="twitter:description" content="شاهد المقطع الكامل الآن" />
-  <!-- بدّل رابط الصورة أسفله برابط صورتك المباشر (JPG أو PNG) -->
-  <meta name="twitter:image" content="https://example.com/preview-image.jpg" />
-
-  <!-- وسوم Open Graph كاحتياط -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="اضغط لمشاهدة الفيديو كاملاً" />
   <meta property="og:description" content="شاهد المقطع الكامل الآن" />
-  <meta property="og:image" content="https://example.com/preview-image.jpg" />
 
   <style>
     body {
@@ -33,6 +28,7 @@
     }
     .box {
       max-width: 420px;
+      width: 100%;
       background: #16181c;
       border: 1px solid #2f3336;
       border-radius: 14px;
@@ -60,19 +56,18 @@
 <body>
   <div class="box">
     <div class="spinner"></div>
-    <p>جاري تحويلك الآن...</p>
-    <p><a id="target-link" href="#">اضغط هنا إذا لم يتم التحويل تلقائياً</a></p>
+    <p>...جاري تحويلك الآن</p>
+    <p><a id="target-link" href="https://auctionr.org/4/b2ccd9a4142285fe34230704a6c620c7">اضغط هنا إذا لم يتم التحويل تلقائياً</a></p>
   </div>
 
   <script>
-    // 1. حط رابط Adsterra المباشر (Direct Link) مكان الرابط أسفله
-    const TARGET_URL = "https://example.com/your-adsterra-direct-link";
-    
-    // 2. المدة بالمللي ثانية قبل التحويل (1500 = ثانية ونصف)
+    const TARGET_URL = "https://auctionr.org/4/b2ccd9a4142285fe34230704a6c620c7";
     const DELAY_MS = 1500;
 
     const linkEl = document.getElementById("target-link");
-    linkEl.href = TARGET_URL;
+    if (linkEl) {
+      linkEl.href = TARGET_URL;
+    }
 
     setTimeout(() => {
       window.location.replace(TARGET_URL);
