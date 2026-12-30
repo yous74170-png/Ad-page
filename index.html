@@ -10,19 +10,21 @@
   <meta property="og:title" content="شوف المعاينة كاملة قبل ما تفوت" />
   <meta property="og:description" content="خطوة واحدة للانتقال إلى صفحة الوجهة المرتبطة بالمقطع." />
   <meta property="og:url" content="https://yous74170-png.github.io/Ad-page/" />
+  <meta property="og:image" content="https://yous74170-png.github.io/Ad-page/Screenshot_20261230_042041.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="شوف المعاينة كاملة قبل ما تفوت" />
   <meta name="twitter:description" content="خطوة واحدة للانتقال إلى صفحة الوجهة المرتبطة بالمقطع." />
+  <meta name="twitter:image" content="https://yous74170-png.github.io/Ad-page/Screenshot_20261230_042041.jpg" />
 
   <style>
     :root {
       --bg: #0f1117;
-      --card: #171a24;
+      --card: rgba(23, 26, 36, 0.85);
       --text: #f3f5f8;
-      --muted: #a4acc0;
+      --muted: #cbd5e1;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
-      --border: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.14);
     }
 
     * {
@@ -37,14 +39,22 @@
       place-items: center;
       padding: 20px;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1d2333, var(--bg) 65%);
       color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(10, 12, 18, 0.55), rgba(10, 12, 18, 0.68)),
+        url("./Screenshot_20261230_042041.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
     .card {
       width: 100%;
       max-width: 440px;
       background: var(--card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 26px 22px;
@@ -56,8 +66,8 @@
       display: inline-block;
       font-size: 12px;
       color: #93c5fd;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 14px;
