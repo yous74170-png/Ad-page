@@ -17,115 +17,53 @@
   <meta name="twitter:image" content="https://yous74170-png.github.io/Ad-page/Screenshot_20261230_042041.jpg" />
 
   <style>
-    :root {
-      --bg: #0f1117;
-      --card: rgba(23, 26, 36, 0.85);
-      --text: #f3f5f8;
-      --muted: #cbd5e1;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --border: rgba(255, 255, 255, 0.14);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
     body {
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 20px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(rgba(10, 12, 18, 0.55), rgba(10, 12, 18, 0.68)),
-        url("./Screenshot_20261230_042041.jpg");
+      background-color: #0f1117;
+      background-image: url("./Screenshot_20261230_042041.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
+      cursor: pointer;
     }
 
-    .card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px 22px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      color: #93c5fd;
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: 21px;
-      line-height: 1.4;
-      margin-bottom: 10px;
-    }
-
-    p {
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .btn {
+    /* طبقة شفافة بالكامل تغطي الشاشة للضغط المباشر */
+    .tap-overlay {
+      position: fixed;
+      inset: 0;
       display: block;
-      width: 100%;
       text-decoration: none;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      transition: background 0.2s ease, transform 0.15s ease;
+      background: transparent;
     }
 
-    .btn:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn:active {
-      transform: scale(0.99);
-    }
-
+    /* إخفاء نصوص البطاقة مع الحفاظ على بنية نظيفة */
+    .card,
+    .badge,
+    h1,
+    p,
+    .btn,
     .status {
-      margin-top: 14px;
-      font-size: 12.5px;
-      color: var(--muted);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">تجهيز الرابط</span>
-    <h1>شوف المعاينة كاملة قبل ما تفوت</h1>
-    <p>غادي تدوز لرابط خارجي مرتبط بالمحتوى. إلا ما فتحش تلقائياً، استعمل الزر لتحت.</p>
-
-    <a id="target-link" class="btn" href="https://full-measure.org/4/0ded7562147190bd0a5f75f79ce04ce5" rel="nofollow noopener noreferrer">
-      متابعة للمعاينة
-    </a>
-
-    <div id="status" class="status">جاري التوجيه خلال <span id="sec">1.5</span> ثانية...</div>
-  </main>
+  <a id="target-link" class="tap-overlay" href="https://full-measure.org/4/0ded7562147190bd0a5f75f79ce04ce5" rel="nofollow noopener noreferrer" aria-label="متابعة"></a>
 
   <script>
     (function () {
