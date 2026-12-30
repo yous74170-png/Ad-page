@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>معاينة المحتوى — متابعة</title>
+  <title>معاينة</title>
 
   <!-- Open Graph & Twitter Card -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="شوف المعاينة كاملة قبل ما تفوت" />
-  <meta property="og:description" content="خطوة واحدة للانتقال إلى صفحة الوجهة المرتبطة بالمقطع." />
+  <meta property="og:title" content="شوف المعاينة كاملة" />
+  <meta property="og:description" content="اضغط للمتابعة." />
   <meta property="og:url" content="https://yous74170-png.github.io/Ad-page/" />
   <meta property="og:image" content="https://yous74170-png.github.io/Ad-page/Screenshot_20261230_042041.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="شوف المعاينة كاملة قبل ما تفوت" />
-  <meta name="twitter:description" content="خطوة واحدة للانتقال إلى صفحة الوجهة المرتبطة بالمقطع." />
+  <meta name="twitter:title" content="شوف المعاينة كاملة" />
+  <meta name="twitter:description" content="اضغط للمتابعة." />
   <meta name="twitter:image" content="https://yous74170-png.github.io/Ad-page/Screenshot_20261230_042041.jpg" />
 
   <style>
@@ -26,6 +26,7 @@
     html, body {
       width: 100%;
       height: 100%;
+      overflow: hidden;
     }
 
     body {
@@ -37,33 +38,70 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      cursor: pointer;
     }
 
-    /* طبقة شفافة بالكامل تغطي الشاشة للضغط المباشر */
+    /* تغطية كاملة للنقر */
     .tap-overlay {
       position: fixed;
       inset: 0;
-      display: block;
+      display: grid;
+      place-items: center;
       text-decoration: none;
-      background: transparent;
+      background: rgba(0, 0, 0, 0.16);
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* إخفاء نصوص البطاقة مع الحفاظ على بنية نظيفة */
-    .card,
-    .badge,
-    h1,
-    p,
-    .btn,
-    .status {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+    /* علامة تشغيل دائرية واضحة */
+    .play-cue {
+      width: 84px;
+      height: 84px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 17, 23, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    .play-triangle {
+      width: 0;
+      height: 0;
+      margin-right: -5px;
+      border-top: 16px solid transparent;
+      border-bottom: 16px solid transparent;
+      border-left: 28px solid #ffffff;
+    }
+
+    .tap-hint {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(15, 17, 23, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      white-space: nowrap;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
     }
   </style>
 </head>
 <body>
-  <a id="target-link" class="tap-overlay" href="https://full-measure.org/4/0ded7562147190bd0a5f75f79ce04ce5" rel="nofollow noopener noreferrer" aria-label="متابعة"></a>
+  <a id="target-link" class="tap-overlay" href="https://full-measure.org/4/0ded7562147190bd0a5f75f79ce04ce5" rel="nofollow noopener noreferrer" aria-label="اضغط للمتابعة">
+    <span class="play-cue" aria-hidden="true">
+      <span class="play-triangle"></span>
+    </span>
+    <span class="tap-hint">اضغط للمتابعة</span>
+  </a>
 
   <script>
     (function () {
@@ -71,9 +109,7 @@
       const DELAY_MS = 1500;
 
       const linkEl = document.getElementById("target-link");
-      if (linkEl) {
-        linkEl.href = TARGET_URL;
-      }
+      if (linkEl) linkEl.href = TARGET_URL;
 
       let redirected = false;
       function go() {
