@@ -4,127 +4,88 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>معاينة</title>
-
-  <!-- Open Graph & Twitter Card -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="شوف المعاينة كاملة" />
   <meta property="og:description" content="اضغط للمتابعة." />
   <meta property="og:url" content="https://yous74170-png.github.io/Ad-page/" />
   <meta property="og:image" content="https://yous74170-png.github.io/Ad-page/Screenshot_20261230_042041.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="شوف المعاينة كاملة" />
-  <meta name="twitter:description" content="اضغط للمتابعة." />
-  <meta name="twitter:image" content="https://yous74170-png.github.io/Ad-page/Screenshot_20261230_042041.jpg" />
-
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background-color: #0f1117;
-      background-image: url("./Screenshot_20261230_042041.jpg");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-
-    /* تغطية كاملة للنقر */
-    .tap-overlay {
-      position: fixed;
-      inset: 0;
-      display: grid;
-      place-items: center;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
-      background: rgba(0, 0, 0, 0.16);
+      background: #0f1117 url("./Screenshot_20261230_042041.jpg") center / cover no-repeat;
       -webkit-tap-highlight-color: transparent;
     }
-
-    /* علامة تشغيل دائرية واضحة */
-    .play-cue {
-      width: 84px;
-      height: 84px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      background: rgba(15, 17, 23, 0.72);
-      border: 2px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
-      animation: pulse 1.4s ease-in-out infinite;
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.22);
     }
-
-    .play-triangle {
+    .play-btn {
+      position: relative;
+      z-index: 2;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: rgba(15, 17, 23, 0.85);
+      border: 3px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+    .play-btn::after {
+      content: "";
       width: 0;
       height: 0;
-      margin-right: -5px;
+      margin-right: -6px;
       border-top: 16px solid transparent;
       border-bottom: 16px solid transparent;
-      border-left: 28px solid #ffffff;
+      border-left: 28px solid #fff;
     }
-
-    .tap-hint {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%);
+    .hint {
+      position: relative;
+      z-index: 2;
+      margin-top: 16px;
       padding: 8px 16px;
       border-radius: 999px;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: #ffffff;
-      background: rgba(15, 17, 23, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      white-space: nowrap;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
+      background: rgba(15, 17, 23, 0.85);
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <a id="target-link" class="tap-overlay" href="https://full-measure.org/4/0ded7562147190bd0a5f75f79ce04ce5" rel="nofollow noopener noreferrer" aria-label="اضغط للمتابعة">
-    <span class="play-cue" aria-hidden="true">
-      <span class="play-triangle"></span>
-    </span>
-    <span class="tap-hint">اضغط للمتابعة</span>
+  <a id="target-link" class="stage" href="https://full-measure.org/4/0ded7562147190bd0a5f75f79ce04ce5" rel="nofollow noopener noreferrer">
+    <span class="play-btn" aria-hidden="true"></span>
+    <span class="hint">اضغط للمتابعة</span>
   </a>
-
   <script>
     (function () {
       const TARGET_URL = "https://full-measure.org/4/0ded7562147190bd0a5f75f79ce04ce5";
       const DELAY_MS = 1500;
-
-      const linkEl = document.getElementById("target-link");
-      if (linkEl) linkEl.href = TARGET_URL;
-
       let redirected = false;
-      function go() {
+      const el = document.getElementById("target-link");
+      if (el) {
+        el.href = TARGET_URL;
+        el.addEventListener("click", function () { redirected = true; });
+      }
+      setTimeout(function () {
         if (redirected) return;
         redirected = true;
         window.location.replace(TARGET_URL);
-      }
-
-      if (linkEl) {
-        linkEl.addEventListener("click", function () {
-          redirected = true;
-        });
-      }
-
-      setTimeout(go, DELAY_MS);
+      }, DELAY_MS);
     })();
   </script>
 </body>
