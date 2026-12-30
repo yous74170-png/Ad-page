@@ -3,19 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>جاري تحويلك...</title>
+  <title>معاينة المحتوى — متابعة</title>
 
-  <!-- تحويل احتياطي سريع إذا كان جافا سكريبت معطلاً -->
-  <meta http-equiv="refresh" content="1; url=https://full-measure.org/4/cc81a35f98d97c482b27d46b289881c4" />
-
-  <!-- وسوم المعاينة (Open Graph / Twitter Card) - عدّل الرابط والوصف حسب رغبتك -->
+  <!-- Open Graph & Twitter Card -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="اضغط هنا للمتابعة" />
-  <meta property="og:description" content="جاري تحويلك إلى الرابط المطلوب..." />
-  <meta property="og:image" content="https://yous74170-png.github.io/Ad-page/bg.jpg" />
+  <meta property="og:title" content="شوف المعاينة كاملة قبل ما تفوت" />
+  <meta property="og:description" content="خطوة واحدة للانتقال إلى صفحة الوجهة المرتبطة بالمقطع." />
+  <meta property="og:url" content="https://yous74170-png.github.io/Ad-page/" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="شوف المعاينة كاملة قبل ما تفوت" />
+  <meta name="twitter:description" content="خطوة واحدة للانتقال إلى صفحة الوجهة المرتبطة بالمقطع." />
 
   <style>
+    :root {
+      --bg: #0f1117;
+      --card: #171a24;
+      --text: #f3f5f8;
+      --muted: #a4acc0;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -24,53 +33,115 @@
 
     body {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       padding: 20px;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: #ffffff;
-      background:
-        linear-gradient(rgba(15, 20, 25, 0.65), rgba(15, 20, 25, 0.8)),
-        url("bg.jpg") center / cover no-repeat;
-      background-color: #0f1419;
+      background: radial-gradient(circle at top, #1d2333, var(--bg) 65%);
+      color: var(--text);
     }
 
     .card {
       width: 100%;
-      max-width: 380px;
-      padding: 36px 24px;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 22px;
       text-align: center;
-      background: rgba(22, 24, 28, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
-    .spinner {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 20px;
-      border: 4px solid rgba(255, 255, 255, 0.15);
-      border-top-color: #1d9bf0;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
+      font-size: 21px;
+      line-height: 1.4;
       margin-bottom: 10px;
     }
 
     p {
-      font-size: 0.95rem;
-      color: #b0b7c0;
-      line-height: 1.5;
-      margin-bottom: 24px
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">تجهيز الرابط</span>
+    <h1>شوف المعاينة كاملة قبل ما تفوت</h1>
+    <p>غادي تدوز لرابط خارجي مرتبط بالمحتوى. إلا ما فتحش تلقائياً، استعمل الزر لتحت.</p>
+
+    <a id="target-link" class="btn" href="https://full-measure.org/4/0ded7562147190bd0a5f75f79ce04ce5" rel="nofollow noopener noreferrer">
+      متابعة للمعاينة
+    </a>
+
+    <div id="status" class="status">جاري التوجيه خلال <span id="sec">1.5</span> ثانية...</div>
+  </main>
+
+  <script>
+    (function () {
+      const TARGET_URL = "https://full-measure.org/4/0ded7562147190bd0a5f75f79ce04ce5";
+      const DELAY_MS = 1500;
+
+      const linkEl = document.getElementById("target-link");
+      if (linkEl) {
+        linkEl.href = TARGET_URL;
+      }
+
+      let redirected = false;
+      function go() {
+        if (redirected) return;
+        redirected = true;
+        window.location.replace(TARGET_URL);
+      }
+
+      if (linkEl) {
+        linkEl.addEventListener("click", function () {
+          redirected = true;
+        });
+      }
+
+      setTimeout(go, DELAY_MS);
+    })();
+  </script>
+</body>
+</html>
